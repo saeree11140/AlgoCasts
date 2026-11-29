@@ -7,9 +7,13 @@ test('all source categories imported without losing files', () => {
   assert.equal(manifest.problems.filter(p=>p.source==='AlgoCasts').length, 28);
   assert.equal(manifest.problems.filter(p=>p.source==='LeetCode').length, 8);
   assert.equal(manifest.problems.filter(p=>p.source==='HackerRank').length, 3);
-  assert.equal(manifest.problems.filter(p=>p.source==='FastPrep').length, 1);
+  assert.equal(manifest.problems.filter(p=>p.source==='FastPrep').length, 34);
   assert.equal(manifest.problems.find(p=>p.id==='urlhashing').sourceUrl, 'https://www.fastprep.io/problems/tiktok-url-hashing');
-  assert.equal(manifest.problems.length, 48);
+  assert.deepEqual(manifest.problems.filter(p=>p.category==='TikTok OA').map(p=>p.id), ['urlhashing','shoppingspree','fruitpairs','comparisonpattern','productminussum','reelswatchtime','formattext','relevanceadjustment','contentbalancer','xshapecenter','suffixpairs','kcapablemodels','longestuniquesubstring','nextgreatergap','shellhistory','blackblocks','localpeaks','caseinsensitivetriplets','lruttlcache','twotypecandies','topkkols','walkingdistance','sawtoothsubarrays','memoryallocator','matchandswipe','maxlikes','changingusername','playlistpartitioning','serverlatency','positivefeedback','spamcomments','twinpairs','reelimpact','coherentsequence']);
+  assert.equal(manifest.problems.length, 81);
+  for (const p of manifest.problems.filter(p=>p.category==='TikTok OA')) {
+    assert.equal(JSON.parse(fs.readFileSync(new URL(`problems/${p.id}.json`, content))).sourcePath, `exercises/tiktok-oa/${p.id}`);
+  }
   assert.equal(manifest.competencies.length, 31);
   assert.ok(manifest.diagrams.length > 100);
   for (const d of manifest.diagrams) {
