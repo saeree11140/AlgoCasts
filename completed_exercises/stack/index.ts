@@ -1,14 +1,18 @@
-// --- Directions
-// Create a stack data structure.  The stack
-// should be a class with methods 'push', 'pop', and
-// 'peek'.  Adding an element to the stack should
-// store it until it is removed.
-// --- Examples
-//   const s = new Stack();
-//   s.push(1);
-//   s.push(2);
-//   s.pop(); // returns 2
-//   s.pop(); // returns 1
+// --- Directions (Markdown)
+// คลาส `Stack` ต้องมีเมธอด `push(record)`, `pop()` และ `peek()` ค่าที่ `push` เข้าไปทีหลังจะออกก่อน (Last In, First Out)
+//
+// `pop()` เอาค่าบนสุดออกแล้วคืนค่านั้น ส่วน `peek()` คืนค่าบนสุดโดยไม่เอาออก
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// const s = new Stack();
+// s.push(1);
+// s.push(2);
+// s.peek(); // 2
+// s.pop(); // 2
+// s.pop(); // 1
+// ```
 
 class Stack<T = unknown> {
   data: T[];

@@ -62,8 +62,8 @@ test('TikTok OA directions publish as Markdown with examples and source links', 
   assert.equal(plain.markdown, undefined);
 });
 
-test('String & Array and Loop & Recursion directions render as prose with separate code examples', () => {
-  const problems = manifest.problems.filter(problem => ['String & Array', 'Loop & Recursion'].includes(problem.category));
+test('String & Array, Loop & Recursion and Stack & Queue directions render as prose with separate code examples', () => {
+  const problems = manifest.problems.filter(problem => ['String & Array', 'Loop & Recursion', 'Stack & Queue'].includes(problem.category));
   assert.ok(problems.length > 0);
   for (const problem of problems) {
     const detail = JSON.parse(fs.readFileSync(new URL(`problems/${problem.id}.json`, content)));

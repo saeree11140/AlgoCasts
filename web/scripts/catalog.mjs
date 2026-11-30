@@ -12,7 +12,7 @@ export const catalog = {
   pyramid: ['Print Pyramid','Loop & Recursion','Medium','พิมพ์พีระมิด # จำนวน n แถว จัดตรงกลางด้วยช่องว่าง','ความกว้างคือ 2*n-1 แล้วขยายออกจากจุดกึ่งกลาง','O(n²) time · O(n) space (iterative approach)'],
   fib: ['Fibonacci','Loop & Recursion','Easy','คืนค่า Fibonacci ลำดับ n โดยเริ่มจาก 0, 1','เก็บสองค่าก่อนหน้า หรือใช้ memoization เพื่อลดงานซ้ำ','O(n) time · O(n) space (memoization)'],
   matrix: ['Spiral Matrix','String & Array','Medium','สร้างตารางที่เรียงตัวเลขเป็นก้นหอย','เก็บขอบบน ล่าง ซ้าย ขวา แล้วขยับเข้าหากัน','O(n²) time · O(n²) space'],
-  queue: ['Queue','Stack & Queue','Easy','สร้างคิวแบบ First In, First Out พร้อม add, remove, peek','สมาชิกที่เข้าก่อนต้องออกก่อน','O(n) remove · O(n) storage (array shift approach)'],
+  queue: ['Queue','Stack & Queue','Easy','สร้างคิวแบบ First In, First Out ที่มี add และ remove','สมาชิกที่เข้าก่อนต้องออกก่อน','O(n) remove · O(n) storage (array shift approach)'],
   weave: ['Weave Queues','Stack & Queue','Easy','สลับสมาชิกจากสองคิวลงในคิวใหม่จนหมดทั้งคู่','ระวังคิวหนึ่งหมดก่อนอีกคิว','O(n + m) queue operations'],
   stack: ['Stack','Stack & Queue','Easy','สร้าง stack แบบ Last In, First Out พร้อม push, pop, peek','ใช้ปลายเดียวของ array ในการเพิ่มและนำออก','O(1) per operation · O(n) storage'],
   qfroms: ['Queue from Stacks','Stack & Queue','Medium','สร้างคิวโดยใช้ stack สองชุด','ย้ายของจาก stack แรกไปอีกชุดเพื่อกลับลำดับ','O(n) remove (reference implementation) · O(n) space'],

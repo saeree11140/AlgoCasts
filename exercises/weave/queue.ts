@@ -1,8 +1,6 @@
 // --- Directions
-// Implement a 'peek' method in this Queue class.
-// Peek should return the last element (the next
-// one to be returned) from the queue *without*
-// removing it.
+// เพิ่มเมธอด `peek()` ในคลาส Queue นี้ ให้คืนสมาชิกตัวถัดไปที่ `remove()` จะคืน
+// (ตัวท้ายสุดของอาร์เรย์ `data`) โดยยังไม่เอาออกจากคิว
 
 class Queue<T = unknown> {
   data: T[];
