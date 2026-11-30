@@ -1,15 +1,24 @@
-// --- Directions
-// เครือข่าย server เป็น perfect binary tree มี n server หมายเลข 0 ถึง n - 1 (n = 2^h - 1)
-// - server 0 เป็น root, ลูกของ server i คือ 2i + 1 และ 2i + 2 (ถ้ามี)
-// - latency[i - 1] คือค่าหน่วงของเส้นเชื่อมระหว่าง server i กับพ่อของมัน (สำหรับ i >= 1)
-// - latency จาก root ไป leaf คือผลรวมของค่าหน่วงตามเส้นทาง
-// ต้องการให้ทุก leaf มี latency จาก root เท่ากัน โดยเพิ่มค่าหน่วงของเส้นเชื่อมได้แต่ลดไม่ได้
-// คืนผลรวมค่าหน่วงที่ต้องเพิ่มน้อยที่สุด
-// ที่มาโจทย์: FastPrep — TikTok OA "Equalize Server Latency"
-// https://www.fastprep.io/problems/tiktok-min-additional-latency
-// --- Examples
-//   minAdditionalLatency(7, [3, 1, 2, 1, 5, 4]) --> 3   (เพิ่ม 1 ที่ 3 เส้น ทุก leaf ได้ latency 6)
-//   minAdditionalLatency(3, [10, 5]) --> 5   (เพิ่มเส้น 0 → 2 อีก 5)
+// --- Directions (Markdown)
+// เครือข่ายเซิร์ฟเวอร์เป็นต้นไม้ทวิภาคสมบูรณ์ (perfect binary tree) มี `n = 2^h - 1` เครื่อง หมายเลข `0` ถึง `n - 1`
+//
+// ### กติกา
+//
+// - เซิร์ฟเวอร์ `0` คือราก ถ้าเซิร์ฟเวอร์ `i` มีลูก ลูกจะมีหมายเลข `2 * i + 1` และ `2 * i + 2`
+// - สำหรับ `i >= 1` ค่า `latency[i - 1]` คือค่าหน่วงของเส้นที่เชื่อมเซิร์ฟเวอร์ `i` กับโหนดพ่อ
+// - ค่าหน่วงจากรากถึงใบคือผลรวมค่าหน่วงของเส้นที่ผ่าน
+//
+// ปรับได้เฉพาะการเพิ่มค่าหน่วง ให้ทุกเส้นทางจากรากถึงใบมีค่าหน่วงเท่ากัน แล้วคืนผลรวมค่าหน่วงที่ต้องเพิ่มน้อยที่สุด
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// minAdditionalLatency(7, [3, 1, 2, 1, 5, 4]) // 3
+// minAdditionalLatency(3, [10, 5]) // 5
+// ```
+//
+// ตัวอย่างแรกเพิ่มค่าหน่วง 1 หน่วยบนเส้นเชื่อม 3 เส้น ทุกใบจึงมีค่าหน่วงจากรากเท่ากับ `6` ส่วนตัวอย่างที่สองเพิ่ม `5` บนเส้นจากเซิร์ฟเวอร์ `0` ไป `2`
+//
+// [Equalize Server Latency บน FastPrep](https://www.fastprep.io/problems/tiktok-min-additional-latency)
 
 function minAdditionalLatency(n: number, latency: number[]): number {
   return 0;

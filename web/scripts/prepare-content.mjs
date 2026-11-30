@@ -35,7 +35,8 @@ for(const [id, [title,category,difficulty,description,hint,complexity,source='Al
  const dir=problemFolders[category]?`${problemFolders[category]}/${id}`:id;
  const solution=await read(`completed_exercises/${dir}/index.ts`);
  const original=await read(`exercises/${dir}/index.ts`);
- const directions=(original.match(/\/\/ --- Directions([\s\S]*?)(?=\n(?:function|class|import|export|const|let)\b)/)?.[1]||'').replace(/^\/\/ ?/gm,'').trim();
+ const directionsBlock=original.match(/\/\/ --- Directions(?<markdown> \(Markdown\))?(?<body>[\s\S]*?)(?=\n(?:function|class|import|export|const|let)\b)/)?.groups;
+ const directions=(directionsBlock?.body??'').replace(/^\/\/ ?/gm,'').trim();
  const modules={};
  for(const f of await fs.readdir(path.join(root,'completed_exercises',dir))) if(f.endsWith('.ts')&&f!=='index.ts') modules[`./${f.slice(0,-3)}`]=await read(`completed_exercises/${dir}/${f}`);
  const meta={id,title,category,difficulty,description,hint,complexity,source,...(sourceUrl&&{sourceUrl})};
@@ -44,6 +45,7 @@ for(const [id, [title,category,difficulty,description,hint,complexity,source='Al
  const guideOverrides={chunk:'03',anagrams:'03',capitalize:'03',matrix:'03',fib:'04',midpoint:'07',circular:'07',fromlast:'07'};
  const content={...meta,starter,solution,modules,directions,sourcePath:`exercises/${dir}`,guideGroup: guideOverrides[id]??(id==='sorting'?'10':category==='Searching'?'11':category==='Tree & BST'?'08':category==='Linked List'?'06':category==='Stack & Queue'?'05':category==='Events'?'09':category==='Loop & Recursion'?'03':'02')};
  if(id==='linkedlist') content.reference=await read('exercises/linkedlist/directions.html');
+ if(directionsBlock?.markdown) content.markdown=true;
  await write(`problems/${id}.json`, content);problems.push(meta);
 }
 const chocolateStarter=await read('chocolatestype/client/index.ts');

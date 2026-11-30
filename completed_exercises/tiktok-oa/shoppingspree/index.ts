@@ -1,14 +1,21 @@
-// --- Directions
-// Alex จะซื้อสินค้าหลายชิ้นตามราคาใน prices และมีคูปองส่วนลด vouchersCount ใบ
-// คูปอง 1 ใบทำให้ราคาสินค้าชิ้นนั้นลดลงครึ่งหนึ่ง (ปัดเศษลง)
-// ใช้หลายใบกับสินค้าชิ้นเดียวกันได้ ราคาจะลดลงครึ่งหนึ่งซ้ำ ๆ: floor(p / 2^k)
-// เมื่อ p คือราคาเดิม และ k คือจำนวนคูปองที่ใช้กับสินค้าชิ้นนั้น
-// คืนราคารวมที่น้อยที่สุดหลังใช้คูปองไม่เกิน vouchersCount ใบ
-// ที่มาโจทย์: FastPrep — TikTok OA "TikTok Shopping Spree"
-// https://www.fastprep.io/problems/tiktok-get-minimum-total-cost
-// --- Examples
-//   getMinimumTotalCost(3, [8, 2, 13]) --> 9
-//   (13 ใช้ 2 ใบ → 3, 8 ใช้ 1 ใบ → 4, 2 ไม่ใช้ → 2 รวม 3 + 4 + 2 = 9)
+// --- Directions (Markdown)
+// Alex จะซื้อสินค้าทุกชิ้นใน `prices` และมีคูปอง `vouchersCount` ใบ หายอดจ่ายรวมที่ต่ำที่สุดเมื่อใช้คูปองได้ไม่เกินจำนวนที่มี
+//
+// ### กติกา
+//
+// - คูปอง 1 ใบลดราคาปัจจุบันของสินค้าชิ้นเดียวเหลือครึ่งหนึ่งแล้วปัดเศษลง
+// - ใช้หลายใบกับชิ้นเดียวกันได้ ถ้าราคาเดิมคือ `p` และใช้ `k` ใบ ราคาที่เหลือคือ `floor(p / 2^k)`
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// getMinimumTotalCost(3, [8, 2, 13]);
+// // 9
+// ```
+//
+// ใช้ 2 ใบกับชิ้นราคา `13` เหลือ `3` และ 1 ใบกับชิ้นราคา `8` เหลือ `4` ส่วนชิ้นราคา `2` จ่ายเต็ม รวมเป็น `3 + 4 + 2 = 9`
+//
+// [TikTok Shopping Spree จาก TikTok OA (FastPrep)](https://www.fastprep.io/problems/tiktok-get-minimum-total-cost)
 
 // Greedy: halving the current most expensive item always saves the most,
 // and an item's later savings never exceed its earlier ones, so a max-heap is optimal.

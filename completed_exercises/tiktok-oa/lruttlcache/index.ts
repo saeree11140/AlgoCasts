@@ -1,24 +1,52 @@
-// --- Directions
-// สร้าง LRU cache ความจุ capacity ที่แต่ละ key มีอายุ (TTL) ของตัวเอง
-// operations[i] คือ "put" หรือ "get" และ args[i] คือ argument ของคำสั่งนั้น
-// argument ตัวแรกคือเวลา time เสมอ และเวลาไม่ลดลง
-// - put [time, key, value, ttl]: ใส่หรืออัปเดต key ให้มีค่า value และหมดอายุที่เวลา time + ttl
-//   (อัปเดตทั้งค่าและเวลาหมดอายุ) แล้วทำให้ key นี้เป็นตัวที่ใช้ล่าสุด
-// - get [time, key]: ถ้า key ยังอยู่และไม่หมดอายุ คืนค่าเป็น string แล้วทำให้เป็นตัวที่ใช้ล่าสุด
-//   ไม่อย่างนั้นคืน "-1"
-// ก่อนทำทุกคำสั่ง ให้ลบ key ที่หมดอายุแล้วทั้งหมด (หมดอายุเมื่อ time >= เวลาหมดอายุ)
-// ถ้า put แล้วจำนวน key เกิน capacity ให้ลบ key ที่ไม่ได้ใช้นานที่สุด (least recently used)
-// คืนผลลัพธ์ของทุก get ตามลำดับ
-// 1 <= capacity, operations.length <= 10^5 ควรทำได้ใน O(n log n)
-// ที่มาโจทย์: FastPrep — TikTok "LRU Cache with TTL Expiration"
-// https://www.fastprep.io/problems/tiktok-lru-cache-with-ttl-expiration
-// --- Examples
-//   solveLRUCacheTTL(2, ["put", "put", "get", "put", "get", "get", "get"],
-//     [[0, 1, 10, 5], [1, 2, 20, 10], [2, 1], [6, 3, 30, 5], [6, 1], [7, 2], [12, 3]])
-//     --> ["10", "-1", "20", "-1"]
-//   (key 1 หมดอายุที่เวลา 5, key 2 กับ 3 หมดอายุที่เวลา 11)
-//   solveLRUCacheTTL(1, ["put", "put", "get", "put", "get"],
-//     [[0, 5, 7, 3], [2, 5, 9, 10], [4, 5], [5, 6, 1, 10], [6, 5]]) --> ["9", "-1"]
+// --- Directions (Markdown)
+// จำลอง LRU cache ที่เก็บได้ไม่เกิน `capacity` คีย์ แต่ละคีย์มีอายุ (TTL) ของตัวเอง
+//
+// ทำคำสั่งใน `operations` ตามลำดับ โดย `args[i]` คืออาร์กิวเมนต์ของ `operations[i]` ค่าแรกคือเวลา `time` เสมอ เวลาของคำสั่งถัดไปจะเท่ากับหรือมากกว่าเวลาปัจจุบัน
+//
+// ### กติกา
+//
+// ก่อนทำแต่ละคำสั่ง ลบคีย์ทั้งหมดที่ `time` ถึงหรือเลยเวลาหมดอายุ
+//
+// - `put` รับ `[time, key, value, ttl]` แล้วบันทึก `value` โดยให้หมดอายุที่ `time + ttl` หากมีคีย์นี้อยู่แล้ว ให้เขียนทับทั้งค่าและเวลาหมดอายุ จากนั้นนับคีย์นี้เป็นคีย์ที่ใช้ล่าสุด
+// - `get` รับ `[time, key]` หากคีย์ยังอยู่และยังไม่หมดอายุ ให้คืนค่าเป็นสตริงแล้วนับเป็นคีย์ที่ใช้ล่าสุด หากไม่พบ ให้คืน `"-1"`
+// - หลัง `put` ถ้าจำนวนคีย์เกิน `capacity` ให้ลบคีย์ที่ถูกใช้งานครั้งล่าสุดก่อนคีย์อื่น (least recently used)
+//
+// คืนผลลัพธ์ของคำสั่ง `get` ตามลำดับ
+//
+// ### ข้อจำกัด
+//
+// - `1 <= capacity, operations.length <= 10^5`
+// - ควรใช้เวลา `O(n log n)` เมื่อ `n` คือจำนวนคำสั่ง
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// solveLRUCacheTTL(
+//   2,
+//   ["put", "put", "get", "put", "get", "get", "get"],
+//   [
+//     [0, 1, 10, 5], [1, 2, 20, 10], [2, 1], [6, 3, 30, 5],
+//     [6, 1], [7, 2], [12, 3],
+//   ],
+// );
+// // ["10", "-1", "20", "-1"]
+// ```
+//
+// คีย์ `1` หมดอายุที่เวลา `5` ส่วนคีย์ `2` และ `3` หมดอายุที่เวลา `11` เมื่ออ่านคีย์ `3` ที่เวลา `12` จึงได้ `"-1"`
+//
+// ```ts
+// solveLRUCacheTTL(
+//   1,
+//   ["put", "put", "get", "put", "get"],
+//   [
+//     [0, 5, 7, 3], [2, 5, 9, 10], [4, 5],
+//     [5, 6, 1, 10], [6, 5],
+//   ],
+// );
+// // ["9", "-1"]
+// ```
+//
+// [LRU Cache with TTL Expiration จาก TikTok (FastPrep)](https://www.fastprep.io/problems/tiktok-lru-cache-with-ttl-expiration)
 
 // A Map keeps keys in insertion order, so deleting and re-inserting a key moves it
 // to the "most recent" end and the first key is the LRU one. A min-heap of

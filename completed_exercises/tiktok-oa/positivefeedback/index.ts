@@ -1,13 +1,21 @@
-// --- Directions
-// videoFeedback เป็น string ของ '1' (ฟีดแบ็กดี) กับ '0' (ฟีดแบ็กไม่ดี)
-// เลือกช่วงต่อเนื่อง [i, j] 1 ช่วง (ยาวอย่างน้อย 1 ตัว) ที่จะไม่แก้ไข
-// ทุกตัวที่อยู่นอกช่วงนี้จะถูกกลับค่า ('0' เป็น '1' และ '1' เป็น '0')
-// ต้องทำแบบนี้พอดี 1 ครั้ง คืนจำนวน '1' ที่มากที่สุดที่เป็นไปได้หลังทำ
-// ที่มาโจทย์: FastPrep — TikTok OA "Maximum Positive Feedback"
-// https://www.fastprep.io/problems/tiktok-get-max-positive-feedback
-// --- Examples
-//   getMaxPositiveFeedback("100110") --> 5
-//   (ไม่แก้ index 3..4 ที่เป็น "11" แล้วกลับค่าที่เหลือ: "100110" → "011111")
+// --- Directions (Markdown)
+// ใน `videoFeedback` อักขระ `'1'` คือฟีดแบ็กเชิงบวก ส่วน `'0'` คือฟีดแบ็กเชิงลบ
+//
+// ### กติกา
+//
+// เลือกช่วงติดกัน `[i, j]` ที่ยาวอย่างน้อย 1 ตัวเพื่อเก็บค่าเดิมไว้ แล้วกลับค่าทุกตัวนอกช่วง จาก `'0'` เป็น `'1'` และจาก `'1'` เป็น `'0'`
+//
+// ทำแบบนี้หนึ่งครั้งพอดี แล้วคืนจำนวน `'1'` ที่มากที่สุดที่ทำได้
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// getMaxPositiveFeedback("100110") // 5
+// ```
+//
+// เก็บ `"11"` ไว้ที่ดัชนี `3` ถึง `4` แล้วกลับค่าที่เหลือ จะได้ `"011111"`
+//
+// [Maximum Positive Feedback บน FastPrep](https://www.fastprep.io/problems/tiktok-get-max-positive-feedback)
 
 // Result = zeros outside the kept segment + ones inside it
 //        = all zeros + (ones - zeros) inside the segment.

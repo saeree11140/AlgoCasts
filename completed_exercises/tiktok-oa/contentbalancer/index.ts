@@ -1,16 +1,31 @@
-// --- Directions
-// content เป็น string ตัวพิมพ์เล็ก a-z ยาว n ตัว
-// 1 operation คือ เพิ่มตัวอักษร 1 ตัว หรือ ลบตัวอักษร 1 ตัว
-// หาจำนวน operation ที่น้อยที่สุด ที่ทำให้ตัวอักษรทุกตัวที่ยังเหลืออยู่ปรากฏจำนวนครั้งเท่ากัน
-// (ลบตัวอักษรชนิดหนึ่งออกจนหมดได้)
-// 1 <= n <= 10^5
-// ที่มาโจทย์: FastPrep — TikTok OA "Viral Content Balancer"
-// https://www.fastprep.io/problems/tiktok-viral-content-balancer
-// --- Examples
-//   balanceContentFrequency("xzyzxa") --> 2
-//   (เพิ่ม 'a' กับ 'y' อย่างละตัว หรือลบ 'x' กับ 'z' อย่างละตัว)
-//   balanceContentFrequency("ababc") --> 1   (ลบ 'c' ทิ้ง)
-//   balanceContentFrequency("aabbc") --> 1   (เพิ่ม 'c' อีกตัว)
+// --- Directions (Markdown)
+// หาจำนวนครั้งที่น้อยที่สุดในการแก้ `content` ให้ตัวอักษรแต่ละชนิดที่เหลือปรากฏจำนวนครั้งเท่ากัน
+//
+// ### กติกา
+//
+// แต่ละครั้งเพิ่มหรือลบตัวอักษรได้ 1 ตัว จะลบตัวอักษรชนิดใดชนิดหนึ่งออกจนหมดก็ได้
+//
+// ### ข้อจำกัด
+//
+// `content` มีเฉพาะตัวพิมพ์เล็ก `a` ถึง `z` และมีความยาว `n` โดย `1 <= n <= 10^5`
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// balanceContentFrequency("xzyzxa");
+// // 2
+//
+// balanceContentFrequency("ababc");
+// // 1
+//
+// balanceContentFrequency("aabbc");
+// // 1
+// ```
+//
+// สำหรับ `"xzyzxa"` จะเพิ่ม `a` กับ `y` อย่างละตัว หรือลบ `x` กับ `z` อย่างละตัวก็ได้
+// สำหรับ `"ababc"` ให้ลบ `c` ส่วน `"aabbc"` ให้เพิ่ม `c` อีกตัว
+//
+// [Viral Content Balancer จาก TikTok OA (FastPrep)](https://www.fastprep.io/problems/tiktok-viral-content-balancer)
 
 // Try every target frequency f: a letter above f removes the extra copies,
 // a letter below f either grows to f or is removed entirely, whichever is cheaper.

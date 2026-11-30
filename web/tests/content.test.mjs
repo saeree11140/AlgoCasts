@@ -5,12 +5,28 @@ const content = new URL('../public/content/', import.meta.url);
 const manifest = JSON.parse(fs.readFileSync(new URL('manifest.json', content)));
 test('all source categories imported without losing files', () => {
   assert.equal(manifest.problems.filter(p=>p.source==='AlgoCasts').length, 28);
-  assert.equal(manifest.problems.filter(p=>p.source==='LeetCode').length, 8);
+  assert.equal(manifest.problems.filter(p=>p.source==='LeetCode').length, 13);
   assert.equal(manifest.problems.filter(p=>p.source==='HackerRank').length, 3);
-  assert.equal(manifest.problems.filter(p=>p.source==='FastPrep').length, 34);
+  assert.equal(manifest.problems.filter(p=>p.source==='FastPrep').length, 81);
   assert.equal(manifest.problems.find(p=>p.id==='urlhashing').sourceUrl, 'https://www.fastprep.io/problems/tiktok-url-hashing');
-  assert.deepEqual(manifest.problems.filter(p=>p.category==='TikTok OA').map(p=>p.id), ['urlhashing','shoppingspree','fruitpairs','comparisonpattern','productminussum','reelswatchtime','formattext','relevanceadjustment','contentbalancer','xshapecenter','suffixpairs','kcapablemodels','longestuniquesubstring','nextgreatergap','shellhistory','blackblocks','localpeaks','caseinsensitivetriplets','lruttlcache','twotypecandies','topkkols','walkingdistance','sawtoothsubarrays','memoryallocator','matchandswipe','maxlikes','changingusername','playlistpartitioning','serverlatency','positivefeedback','spamcomments','twinpairs','reelimpact','coherentsequence']);
-  assert.equal(manifest.problems.length, 81);
+  assert.deepEqual(manifest.problems.filter(p=>p.category==='TikTok OA').map(p=>p.id), [
+    'urlhashing', 'shoppingspree', 'fruitpairs', 'comparisonpattern', 'productminussum', 'reelswatchtime',
+    'formattext', 'relevanceadjustment', 'contentbalancer', 'xshapecenter', 'suffixpairs', 'kcapablemodels',
+    'longestuniquesubstring', 'nextgreatergap', 'shellhistory', 'blackblocks', 'localpeaks', 'caseinsensitivetriplets',
+    'lruttlcache', 'twotypecandies', 'topkkols', 'walkingdistance', 'sawtoothsubarrays', 'memoryallocator',
+    'matchandswipe', 'maxlikes', 'changingusername', 'playlistpartitioning', 'serverlatency', 'positivefeedback',
+    'spamcomments', 'twinpairs', 'reelimpact', 'coherentsequence', 'maxcollaborations', 'videoprocessing',
+    'maxthroughput', 'stringchallenge', 'tiktokuser', 'videoidgeneration', 'balancedclips', 'servernetwork',
+    'cleanupcaptions', 'tikrouter', 'influencerssquad', 'maxengagement', 'viralcombinations', 'tiktokroutes',
+    'creditdistribution', 'efficiencyproduct', 'secondaryinfluencers', 'socialmediafeed', 'vowelfreesubstrings',
+    'targetengagementdays', 'urlbuilder', 'circularclipstrength', 'minimumtransitions', 'maximumpairgcd',
+    'maxsharedcategories', 'collectiblepacks', 'metricsanalysis', 'eatingcandies', 'exchangecups', 'shownsegments',
+    'ballengagement', 'authtokens', 'serverinvestment', 'dancemoves', 'minimumbuckets', 'threeknights',
+    'concavesubsequence', 'mininversions', 'minimumproductsum', 'maximumxorsuffix', 'spenditall', 'subsequencesofthree',
+    'loadbalancer', 'longestor', 'minimumcycles', 'segmentqueries', 'starsandbars',
+    'incrementstack', 'circularprinter', 'arrayfloorupdates', 'makearrayempty', 'stockstrategy',
+  ]);
+  assert.equal(manifest.problems.length, 133);
   for (const p of manifest.problems.filter(p=>p.category==='TikTok OA')) {
     assert.equal(JSON.parse(fs.readFileSync(new URL(`problems/${p.id}.json`, content))).sourcePath, `exercises/tiktok-oa/${p.id}`);
   }
@@ -29,6 +45,20 @@ test('problem details contain genuine tests and clean starter separate from solu
     assert.match(d.starter, /TODO/);
     assert.ok(d.modules['./test']);
   }
+});
+
+test('TikTok OA directions publish as Markdown with examples and source links', () => {
+  for (const problem of manifest.problems.filter(item => item.category === 'TikTok OA')) {
+    const detail = JSON.parse(fs.readFileSync(new URL(`problems/${problem.id}.json`, content)));
+    assert.equal(detail.markdown, true, problem.id);
+    assert.doesNotMatch(detail.directions, /^\(Markdown\)/, problem.id);
+    assert.match(detail.directions, /^### ตัวอย่าง$/m, problem.id);
+    assert.match(detail.directions, /^```(?:ts|text)$/m, problem.id);
+    assert.ok(detail.directions.includes(`](${problem.sourceUrl})`), problem.id);
+  }
+
+  const plain = JSON.parse(fs.readFileSync(new URL('problems/reversestring.json', content)));
+  assert.equal(plain.markdown, undefined);
 });
 
 test('Container lesson is complete and available from competency navigation', () => {
