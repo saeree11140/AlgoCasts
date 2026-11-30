@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { marked } from 'marked';
 const content = new URL('../public/content/', import.meta.url);
 const manifest = JSON.parse(fs.readFileSync(new URL('manifest.json', content)));
 test('all source categories imported without losing files', () => {
@@ -57,8 +58,22 @@ test('TikTok OA directions publish as Markdown with examples and source links', 
     assert.ok(detail.directions.includes(`](${problem.sourceUrl})`), problem.id);
   }
 
-  const plain = JSON.parse(fs.readFileSync(new URL('problems/reversestring.json', content)));
+  const plain = JSON.parse(fs.readFileSync(new URL('problems/levelwidth.json', content)));
   assert.equal(plain.markdown, undefined);
+});
+
+test('String & Array and Loop & Recursion directions render as prose with separate code examples', () => {
+  const problems = manifest.problems.filter(problem => ['String & Array', 'Loop & Recursion'].includes(problem.category));
+  assert.ok(problems.length > 0);
+  for (const problem of problems) {
+    const detail = JSON.parse(fs.readFileSync(new URL(`problems/${problem.id}.json`, content)));
+    assert.equal(detail.markdown, true, problem.id);
+    const blocks = marked.lexer(detail.directions).filter(block => block.type !== 'space');
+    assert.equal(blocks[0]?.type, 'paragraph', problem.id);
+    const exampleIndex = blocks.findIndex(block => block.type === 'heading' && block.text === 'ตัวอย่าง');
+    assert.ok(exampleIndex > 0, problem.id);
+    assert.equal(blocks[exampleIndex + 1]?.type, 'code', problem.id);
+  }
 });
 
 test('Container lesson is complete and available from competency navigation', () => {

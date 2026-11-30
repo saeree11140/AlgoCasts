@@ -1,12 +1,15 @@
-// --- Directions
-// Print out the n-th entry in the fibonacci series.
-// The fibonacci series is an ordering of numbers where
-// each number is the sum of the preceeding two.
-// For example, the sequence
-//  [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
-// forms the first ten entries of the fibonacci series.
-// Example:
-//   fib(4) === 3
+// --- Directions (Markdown)
+// `fib(n)` คืนค่าตัวที่ `n` ของลำดับ Fibonacci โดยนับตัวแรกเป็นตัวที่ 0 ลำดับนี้เริ่มด้วย 0 กับ 1 จากนั้นแต่ละตัวคือผลบวกของสองตัวก่อนหน้า สิบตัวแรกจึงเป็น `[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]`
+//
+// ชุดทดสอบเรียกถึง `fib(39)` ถ้าเขียน recursion ที่ไม่เก็บค่าที่คำนวณแล้ว ฟังก์ชันจะถูกเรียกราว 200 ล้านครั้ง
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// fib(1) // 1
+// fib(4) // 3
+// fib(39) // 63245986
+// ```
 
 function fib(n: number): number | undefined {
   return undefined;

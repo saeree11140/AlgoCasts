@@ -1,21 +1,26 @@
-// --- Directions
-// Write a function that accepts a positive number N.
-// The function should console log a step shape
-// with N levels using the # character.  Make sure the
-// step has spaces on the right hand side!
-// --- Examples
-//   steps(2)
-//       '# '
-//       '##'
-//   steps(3)
-//       '#  '
-//       '## '
-//       '###'
-//   steps(4)
-//       '#   '
-//       '##  '
-//       '### '
-//       '####'
+// --- Directions (Markdown)
+// `steps(n)` รับจำนวนเต็มบวก `n` แล้วใช้ `console.log` พิมพ์บันได `n` ขั้นด้วยตัว `#` บรรทัดละขั้น ขั้นที่ `k` (นับจาก 1) มี `#` ชิดซ้าย `k` ตัว ส่วนที่เหลือเติมช่องว่างจนบรรทัดยาวครบ `n` ตัวอักษร
+//
+// ต้องเติมช่องว่างท้ายบรรทัดด้วย เพราะชุดทดสอบเทียบข้อความทั้งบรรทัด
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// steps(2)
+// // '# '
+// // '##'
+//
+// steps(3)
+// // '#  '
+// // '## '
+// // '###'
+//
+// steps(4)
+// // '#   '
+// // '##  '
+// // '### '
+// // '####'
+// ```
 
 function steps(n: number, row = 0, stair = ''): void {
   if (n === row) {

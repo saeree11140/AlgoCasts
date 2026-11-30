@@ -1,18 +1,23 @@
-// --- Directions
-// Write a function that accepts a positive number N.
-// The function should console log a pyramid shape
-// with N levels using the # character.  Make sure the
-// pyramid has spaces on both the left *and* right hand sides
-// --- Examples
-//   pyramid(1)
-//       '#'
-//   pyramid(2)
-//       ' # '
-//       '###'
-//   pyramid(3)
-//       '  #  '
-//       ' ### '
-//       '#####'
+// --- Directions (Markdown)
+// เขียน `pyramid(n)` ให้รับจำนวนเต็มบวก `n` แล้วใช้ `console.log` พิมพ์พีระมิด `n` ชั้นด้วยตัว `#` บรรทัดละชั้น ทุกบรรทัดยาว `2n - 1` ตัวอักษร และชั้นที่ `k` (นับจาก 1) มี `#` ติดกัน `2k - 1` ตัวอยู่ตรงกลาง
+//
+// ช่องว่างทั้งซ้ายและขวาต้องเติมให้ครบ เพราะชุดทดสอบเทียบข้อความทั้งบรรทัด
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// pyramid(1)
+// // '#'
+//
+// pyramid(2)
+// // ' # '
+// // '###'
+//
+// pyramid(3)
+// // '  #  '
+// // ' ### '
+// // '#####'
+// ```
 
 function pyramid(n: number): undefined {}
 

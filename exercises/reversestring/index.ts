@@ -1,10 +1,14 @@
-// --- Directions
-// Given a string, return a new string with the reversed
-// order of characters
-// --- Examples
-//   reverse('apple') === 'leppa'
-//   reverse('hello') === 'olleh'
-//   reverse('Greetings!') === '!sgniteerG'
+// --- Directions (Markdown)
+// เขียน `reverse(str)` ให้คืนสตริงใหม่ที่เรียงอักขระของ `str` จากตัวสุดท้ายไปหาตัวแรก ช่องว่างและเครื่องหมายวรรคตอนก็ย้ายตำแหน่งไปพร้อมตัวอักษร
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// reverse('apple') // 'leppa'
+// reverse('hello') // 'olleh'
+// reverse('Greetings!') // '!sgniteerG'
+// reverse('  abcd') // 'dcba  '
+// ```
 
 function reverse(str: string): string | undefined {
   // solution: split the string into an array of characters, reverse the array, and join it back into a string
