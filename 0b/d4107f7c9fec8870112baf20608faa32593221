@@ -1,0 +1,111 @@
+exercises/anagrams/index.ts
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3,5-12
+  s_a77e9ec1e6b736::t_181c209ba9a98a 2,4
+exercises/fib/index.ts
+  s_a77e9ec1e6b736::t_3a641449e74287 1-12
+completed_exercises/capitalize/index.ts
+  s_a77e9ec1e6b736::t_a9ef6da5f274fd 2
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3-10
+exercises/matrix/index.ts
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3-23
+  s_a77e9ec1e6b736::t_11c35d60cf5662 2
+exercises/fizzbuzz/index.ts
+  s_a77e9ec1e6b736::t_60063be6b15c0d 1-17
+exercises/vowels/index.ts
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3-10
+  s_a77e9ec1e6b736::t_64e81e99e2b86f 2
+completed_exercises/reversestring/index.ts
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3-9,11
+  s_a77e9ec1e6b736::t_64a48ea211a316 2,10
+web/tests/content.test.mjs
+  s_8bd602aebaedc4::t_f4fe52369dda52 67-70,76
+  s_a77e9ec1e6b736::t_64b943fecd5cd8 61,65-66
+  s_8bd602aebaedc4::t_03d3221785219c 4,71-75
+  s_8bd602aebaedc4::t_e9d5ea7144675f 77-78
+completed_exercises/maxchar/index.ts
+  s_a77e9ec1e6b736::t_65e68f563c370a 2
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3-9
+exercises/reversestring/index.ts
+  s_a77e9ec1e6b736::t_456acc0265be7e 2,10
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3-9,11
+exercises/pyramid/index.ts
+  s_a77e9ec1e6b736::t_259711503f549b 1-20
+exercises/palindrome/index.ts
+  s_a77e9ec1e6b736::t_b86df75b08066d 2,4
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3,5-12
+completed_exercises/matrix/index.ts
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3-23
+  s_a77e9ec1e6b736::t_498dc1cdf81586 2
+completed_exercises/chunk/index.ts
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3,5-14
+  s_a77e9ec1e6b736::t_e7336a3076dc3e 2,4
+exercises/chunk/index.ts
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3,5-14
+  s_a77e9ec1e6b736::t_78d01687646e40 2,4
+exercises/maxchar/index.ts
+  s_a77e9ec1e6b736::t_f35ec1233e5d45 2
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3-9
+web/scripts/practice.mjs
+  s_a77e9ec1e6b736::t_1d32a4226be62e 81-82
+  s_8bd602aebaedc4::t_1c7de822be0fcc 38,43,58,73,76,80,83,99,103-104,107,109-113,120,125,133
+  s_a77e9ec1e6b736::t_a73f8b23f26900 74-75
+  s_a77e9ec1e6b736::t_5b64ac36dedc3c 100-101
+  s_a77e9ec1e6b736::t_d67367c42313d2 102
+completed_exercises/fib/index.ts
+  s_a77e9ec1e6b736::t_10777b3203d3c3 1-12
+completed_exercises/steps/index.ts
+  s_a77e9ec1e6b736::t_00da3d3db77e13 1-23
+completed_exercises/vowels/index.ts
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3-10
+  s_a77e9ec1e6b736::t_a8f280701c1741 2
+exercises/steps/index.ts
+  s_a77e9ec1e6b736::t_e2fed46190fb48 1-23
+completed_exercises/reverseint/index.ts
+  s_a77e9ec1e6b736::t_a68bbad8efade4 2,4
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3,5-14
+completed_exercises/pyramid/index.ts
+  s_a77e9ec1e6b736::t_5d64b2ed2249c9 1-20
+completed_exercises/palindrome/index.ts
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3,5-12
+  s_a77e9ec1e6b736::t_288bba34cfd8ac 2,4
+completed_exercises/fizzbuzz/index.ts
+  s_a77e9ec1e6b736::t_07bf108b2d966d 1-17
+completed_exercises/anagrams/index.ts
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3,5-12
+  s_a77e9ec1e6b736::t_ffe14b185c98ed 2,4
+exercises/capitalize/index.ts
+  s_a77e9ec1e6b736::t_443e958e92cf1d 2
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3-10
+exercises/reverseint/index.ts
+  s_a77e9ec1e6b736::t_a5459db5e0a585 2,4
+  s_8bd602aebaedc4::t_fd3c2c577fdbf7 1,3,5-14
+web/scripts/catalog.mjs
+  s_8bd602aebaedc4::t_03d3221785219c 4
+  s_8bd602aebaedc4::t_15d909f94fc854 2-3,5-6,9,14
+  s_a77e9ec1e6b736::t_848e25342419f6 10
+  s_a77e9ec1e6b736::t_7d050478591541 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0bd4107f7c9fec8870112baf20608faa32593221",
+  "prompts": {},
+  "sessions": {
+    "s_8bd602aebaedc4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22727-fdc7-7ff2-bc7c-d487a2a71fe4",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "saeree tukarunkun <saeree.tuk@axonstech.com>"
+    },
+    "s_a77e9ec1e6b736": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "59915da4-b42d-4dbc-b727-724310b516a5",
+        "model": "unknown"
+      },
+      "human_author": "saeree tukarunkun <saeree.tuk@axonstech.com>"
+    }
+  }
+}
