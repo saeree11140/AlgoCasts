@@ -64,10 +64,11 @@ const tasks = [
 // Input / Output / ตัวอย่าง ของแต่ละข้อ — ตัวอย่างต้องตรงกับชุดทดสอบด้านบน
 const specs = {
  'insert-at-head':{
-  inputs:[['head','any','node แรกของ Singly Linked List แต่ละ node มีรูปแบบ `{ data: number, next: node | null }` หรือเป็น `null` เมื่อลิสต์ว่าง'],['data','number','ค่าของ node ใหม่ที่จะเพิ่มไว้หน้าสุด']],
-  output:['any','node ใหม่ `{ data, next: head }` ซึ่งกลายเป็น head ใหม่ของลิสต์'],
+  statement:[
+   '`insertAtHead(head, data)` สร้าง node ใหม่ `{ data, next: head }` แล้วคืน node นั้นเป็น head ใหม่ของ Singly Linked List',
+   '`head` คือ node แรกของลิสต์ในรูป `{ data: number, next: node | null }` หรือเป็น `null` เมื่อลิสต์ว่าง',
+  ],
   examples:[['insertAtHead({ data: 10, next: null }, 5)','{ data: 5, next: { data: 10, next: null } }'],['insertAtHead(null, 7)','{ data: 7, next: null }','ลิสต์ว่าง']],
-  notes:['`head` เป็น `null` ได้ (ลิสต์ว่าง)'],
  },
  'two-sum':{
   statement:[

@@ -1,15 +1,23 @@
-// --- Directions
-// 1) Implement the Node class to create
-// a binary search tree.  The constructor
-// should initialize values 'data', 'left',
-// and 'right'.
-// 2) Implement the 'insert' method for the
-// Node class.  Insert should accept an argument
-// 'data', then create an insert a new node
-// at the appropriate location in the tree.
-// 3) Implement the 'contains' method for the Node
-// class.  Contains should accept a 'data' argument
-// and return the Node in the tree with the same value.
+// --- Directions (Markdown)
+// เขียนคลาส `Node` ของ binary search tree `new Node(data)` เก็บค่าไว้ใน `data` และเริ่มด้วย `left` กับ `right` เป็น `null`
+//
+// `insert(data)` สร้าง node ใหม่แล้ววางในตำแหน่งที่ถูกต้อง ถ้าค่าน้อยกว่า node ปัจจุบันให้ไปทางซ้าย ถ้ามากกว่าให้ไปทางขวา แล้วทำซ้ำลงไปจนเจอช่องที่ว่าง
+//
+// `contains(data)` คืน node ที่มี `data` เท่ากับค่าที่หา หรือคืน `null` ถ้าไม่มี
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// const node = new Node(10);
+// node.insert(5);
+// node.insert(15);
+// node.insert(17);
+// node.left.data; // 5
+// node.right.right.data; // 17
+//
+// node.contains(15) === node.right; // true
+// node.contains(99); // null
+// ```
 
 class Node {
   declare data: number;

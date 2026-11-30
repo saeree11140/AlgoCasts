@@ -1,7 +1,21 @@
-// --- Directions
-// Create an 'eventing' library out of the
-// Events class.  The Events class should
-// have methods 'on', 'trigger', and 'off'.
+// --- Directions (Markdown)
+// คลาส `Events` ใช้ผูก callback ไว้กับชื่อ event โดยมีเมธอด `on`, `trigger` และ `off`
+//
+// `on(eventName, callback)` บันทึก `callback` ไว้กับ `eventName` ชื่อเดียวกันบันทึกได้หลาย callback `trigger(eventName)` เรียกทุก callback ของชื่อนั้นตามลำดับที่บันทึกไว้ ถ้าชื่อนั้นไม่มี callback ก็ไม่ต้องทำอะไร ส่วน `off(eventName)` ลบทุก callback ของชื่อนั้นโดยไม่กระทบ event ชื่ออื่น
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// const events = new Events();
+// events.on('click', () => console.log('A'));
+// events.on('click', () => console.log('B'));
+// events.on('hover', () => console.log('C'));
+//
+// events.trigger('click'); // 'A' แล้ว 'B'
+// events.off('click');
+// events.trigger('click'); // ไม่มี callback ถูกเรียก
+// events.trigger('hover'); // 'C'
+// ```
 
 class Events {
   events: Record<string, (() => void)[]>;
@@ -9,7 +23,7 @@ class Events {
     this.events = {};
   }
   
-  // Register an event handler
+  // บันทึก callback ไว้กับ eventName
   on(eventName: string, callback: () => void) {
     if (this.events[eventName]) {
       this.events[eventName].push(callback);
@@ -18,8 +32,7 @@ class Events {
     }
   }
 
-  // Trigger all callbacks associated
-  // with a given eventName
+  // เรียกทุก callback ของ eventName
   trigger(eventName: string) {
     if (this.events[eventName]) {
       for (let cb of this.events[eventName]) {
@@ -28,8 +41,7 @@ class Events {
     }
   }
 
-  // Remove all event handlers associated
-  // with the given eventName
+  // ลบทุก callback ของ eventName
   off(eventName: string) {
     delete this.events[eventName];
   }

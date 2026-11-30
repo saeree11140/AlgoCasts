@@ -1,18 +1,27 @@
 import type { LinkedList, Node } from './linkedlist';
 
-// --- Directions
-// Given a linked list, return true if the list
-// is circular, false if it is not.
-// --- Examples
-//   const l = new List();
-//   const a = new Node('a');
-//   const b = new Node('b');
-//   const c = new Node('c');
-//   l.head = a;
-//   a.next = b;
-//   b.next = c;
-//   c.next = b;
-//   circular(l) // true
+// --- Directions (Markdown)
+// `circular(list)` คืน `true` ถ้าเดินตาม `next` จาก `head` ไปเรื่อย ๆ แล้ววนกลับมาเจอ node ที่เคยผ่านแล้ว และคืน `false` ถ้าเดินไปจนเจอ `next` ที่เป็น `null`
+//
+// วงอาจวนกลับไปที่ `head` หรือที่ node ตรงกลางก็ได้
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// const l = new LinkedList();
+// const a = new Node('a');
+// const b = new Node('b');
+// const c = new Node('c');
+// l.head = a;
+// a.next = b;
+// b.next = c;
+//
+// c.next = b;
+// circular(l); // true
+//
+// c.next = null;
+// circular(l); // false
+// ```
 
 function circular<T>(list: LinkedList<T>): boolean | undefined {
   return undefined;

@@ -58,12 +58,16 @@ test('TikTok OA directions publish as Markdown with examples and source links', 
     assert.ok(detail.directions.includes(`](${problem.sourceUrl})`), problem.id);
   }
 
-  const plain = JSON.parse(fs.readFileSync(new URL('problems/levelwidth.json', content)));
-  assert.equal(plain.markdown, undefined);
+  for (const problem of manifest.problems) {
+    const detail = JSON.parse(fs.readFileSync(new URL(`problems/${problem.id}.json`, content)));
+    if (!detail.sourcePath.startsWith('exercises/')) continue;
+    const source = fs.readFileSync(new URL(`../../${detail.sourcePath}/index.ts`, import.meta.url), 'utf8');
+    assert.equal(detail.markdown === true, source.includes('// --- Directions (Markdown)'), problem.id);
+  }
 });
 
-test('String & Array, Loop & Recursion and Stack & Queue directions render as prose with separate code examples', () => {
-  const problems = manifest.problems.filter(problem => ['String & Array', 'Loop & Recursion', 'Stack & Queue'].includes(problem.category));
+test('String & Array, Loop & Recursion, Stack & Queue, Linked List, Tree & BST, Sorting and Events directions render as prose with separate code examples', () => {
+  const problems = manifest.problems.filter(problem => ['String & Array', 'Loop & Recursion', 'Stack & Queue', 'Linked List', 'Tree & BST', 'Sorting', 'Events'].includes(problem.category));
   assert.ok(problems.length > 0);
   for (const problem of problems) {
     const detail = JSON.parse(fs.readFileSync(new URL(`problems/${problem.id}.json`, content)));

@@ -1,18 +1,22 @@
 import type { LinkedList, Node } from './linkedlist';
 
-// --- Directions
-// Return the 'middle' node of a linked list.
-// If the list has an even number of elements, return
-// the node at the end of the first half of the list.
-// *Do not* use a counter variable, *do not* retrieve
-// the size of the list, and only iterate
-// through the list one time.
-// --- Example
-//   const l = new LinkedList();
-//   l.insertLast('a')
-//   l.insertLast('b')
-//   l.insertLast('c')
-//   midpoint(l); // returns { data: 'b' }
+// --- Directions (Markdown)
+// `midpoint(list)` คืน node ที่อยู่ตรงกลางของ `list` ถ้าจำนวน node เป็นเลขคู่ ให้คืน node ตัวสุดท้ายของครึ่งแรก
+//
+// ห้ามใช้ตัวแปรนับ ห้ามเรียก `size()` และวนผ่านลิสต์ได้รอบเดียว
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// const l = new LinkedList();
+// l.insertLast('a');
+// l.insertLast('b');
+// l.insertLast('c');
+// midpoint(l).data; // 'b'
+//
+// l.insertLast('d');
+// midpoint(l).data; // 'b'   (ครึ่งแรกคือ 'a', 'b')
+// ```
 
 function midpoint<T>(list: LinkedList<T>): Node<T> {
   let slow = list.getFirst()!;
