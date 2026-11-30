@@ -183,7 +183,7 @@ test('Sorting diagrams follow draw.io layering and keep free text readable', () 
   assert.doesNotMatch(svg('03-01'), /&lt;sup/);
 });
 
-test('Searching guide has diagrams, Thai notes, a lab and links to every searching problem', async () => {
+test('Searching guide links to problems with Markdown directions and code examples', () => {
   assert.equal(manifest.diagramGroups['11'], 'Searching');
   const diagrams = manifest.diagrams.filter(d => d.group === '11');
   assert.equal(diagrams.length, 12);
@@ -196,6 +196,12 @@ test('Searching guide has diagrams, Thai notes, a lab and links to every searchi
     const detail = JSON.parse(fs.readFileSync(new URL(`problems/${p.id}.json`, content)));
     assert.equal(detail.guideGroup, '11', p.id);
     assert.match(source, new RegExp(`'${p.id}'`), `${p.id} is listed in the Searching guide`);
+    assert.equal(detail.markdown, true, p.id);
+    const blocks = marked.lexer(detail.directions).filter(block => block.type !== 'space');
+    assert.ok(blocks.some(block => block.type === 'heading' && block.text === 'ค่าที่คืน'), p.id);
+    const exampleIndex = blocks.findIndex(block => block.type === 'heading' && block.text === 'ตัวอย่าง');
+    assert.ok(exampleIndex > 0, p.id);
+    assert.equal(blocks[exampleIndex + 1]?.type, 'code', p.id);
   }
 });
 

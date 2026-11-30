@@ -1,16 +1,24 @@
-// --- Directions
-// เขียนฟังก์ชันค้นหา 3 ตัว ทุกตัวคืน index ของ target ถ้าไม่พบให้คืน -1
-// 1. linearSearch(arr, target) ไล่ดูทีละตัวจากซ้ายไปขวา ใช้กับ array ที่ไม่เรียงได้
-//    ถ้ามีค่าซ้ำให้คืน index แรกที่พบ
-// 2. binarySearch(arr, target) ใช้ while loop ตัดช่วงค้นหาทีละครึ่ง
-//    arr เรียงจากน้อยไปมากและไม่มีค่าซ้ำ
-// 3. binarySearchRecursive(arr, target) ทำแบบเดียวกับข้อ 2 แต่ใช้ recursion
-//    ส่ง left และ right ต่อไปในแต่ละ call แทนการ slice array
-// --- Examples
-//   linearSearch([7, 3, 9, 4], 4) --> 3
-//   linearSearch([7, 3, 9, 4], 5) --> -1
-//   binarySearch([1, 3, 5, 7, 9, 11], 9) --> 4
-//   binarySearchRecursive([1, 3, 5, 7, 9, 11], 2) --> -1
+// --- Directions (Markdown)
+// เขียนฟังก์ชันค้นหา `target` ในอาร์เรย์ `arr` ทั้งสามแบบ
+//
+// ### ฟังก์ชันที่ต้องเขียน
+//
+// - `linearSearch(arr, target)` ไล่จากซ้ายไปขวาทีละตัว อาร์เรย์จะเรียงหรือไม่ก็ได้ ถ้ามีค่าซ้ำให้คืนตำแหน่งแรกที่พบ
+// - `binarySearch(arr, target)` ใช้ `while` เพื่อลดช่วงค้นหาลงทีละครึ่ง อาร์เรย์ต้องเรียงจากน้อยไปมากและมีค่าไม่ซ้ำกัน
+// - `binarySearchRecursive(arr, target)` ใช้เงื่อนไขเดียวกับ `binarySearch` แต่เรียกตัวเองแบบ recursion โดยส่ง `left` และ `right` ให้แต่ละครั้ง ห้ามตัดอาร์เรย์ด้วย `slice`
+//
+// ### ค่าที่คืน
+//
+// ทุกฟังก์ชันคืนตำแหน่งของ `target` โดยนับจาก `0` ถ้าหาไม่เจอให้คืน `-1`
+//
+// ### ตัวอย่าง
+//
+// ```ts
+// linearSearch([7, 3, 9, 4], 4) // 3
+// linearSearch([7, 3, 9, 4], 5) // -1
+// binarySearch([1, 3, 5, 7, 9, 11], 9) // 4
+// binarySearchRecursive([1, 3, 5, 7, 9, 11], 2) // -1
+// ```
 
 function linearSearch(arr: number[], target: number): number {
   for (let i = 0; i < arr.length; i++) {
