@@ -1,0 +1,65 @@
+exercises/levelwidth/index.ts
+  s_a77e9ec1e6b736::t_c9bc9da2fc4800 3-24
+exercises/midpoint/index.ts
+  s_a77e9ec1e6b736::t_5e8751dfc48f83 3-19
+completed_exercises/fromlast/index.ts
+  s_a77e9ec1e6b736::t_4543b7994be881 3-18
+completed_exercises/linkedlist/index.ts
+  s_a77e9ec1e6b736::t_165c93875c04ae 1-43
+exercises/tree/index.ts
+  s_a77e9ec1e6b736::t_b0c572968f2d06 1-27
+completed_exercises/tree/index.ts
+  s_a77e9ec1e6b736::t_6120f1ead4073d 1-27
+web/scripts/practice.mjs
+  s_a77e9ec1e6b736::t_1d7a1f17e3396e 67-70
+exercises/fromlast/index.ts
+  s_a77e9ec1e6b736::t_5dc1384683735a 3-18
+exercises/circular/index.ts
+  s_a77e9ec1e6b736::t_b315d230a7bc8c 3-24
+completed_exercises/events/index.ts
+  s_a77e9ec1e6b736::t_695581339dd43f 1-18
+  s_a77e9ec1e6b736::t_3b145fe9ccd1fd 26
+  s_a77e9ec1e6b736::t_90d26c38fed600 35
+  s_a77e9ec1e6b736::t_f3847ac494245d 44
+completed_exercises/validate/index.ts
+  s_a77e9ec1e6b736::t_36b2259225af8e 3-22
+exercises/sorting/index.ts
+  s_a77e9ec1e6b736::t_e539f487c40e96 1-18
+completed_exercises/sorting/index.ts
+  s_a77e9ec1e6b736::t_65806a0a2965e2 1-18
+exercises/validate/index.ts
+  s_a77e9ec1e6b736::t_2b336743e8fb1f 3-22
+completed_exercises/bst/index.ts
+  s_a77e9ec1e6b736::t_a9f0a1b54f4339 1-20
+completed_exercises/circular/index.ts
+  s_a77e9ec1e6b736::t_7f9a27eaaff025 3-24
+completed_exercises/midpoint/index.ts
+  s_a77e9ec1e6b736::t_a6755eccda65db 3-19
+exercises/events/index.ts
+  s_a77e9ec1e6b736::t_32231dbb68183a 1-18,21,24,27
+web/tests/content.test.mjs
+  s_a77e9ec1e6b736::t_bfb00d0e17c8b0 61-66
+  s_a77e9ec1e6b736::t_958f0445a0accb 69-70
+exercises/linkedlist/index.ts
+  s_a77e9ec1e6b736::t_2b6530e351cbb3 1-43
+completed_exercises/levelwidth/index.ts
+  s_a77e9ec1e6b736::t_caa0ba2f8378d0 3-24
+exercises/bst/index.ts
+  s_a77e9ec1e6b736::t_a77e6703f7893a 1-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3a3d756c71768e7a78d8b2303dcb11e3d791c015",
+  "prompts": {},
+  "sessions": {
+    "s_a77e9ec1e6b736": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "59915da4-b42d-4dbc-b727-724310b516a5",
+        "model": "unknown"
+      },
+      "human_author": "saeree tukarunkun <saeree.tuk@axonstech.com>"
+    }
+  }
+}
